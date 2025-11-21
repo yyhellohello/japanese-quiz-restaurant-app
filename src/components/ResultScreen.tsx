@@ -43,10 +43,14 @@ export const ResultScreen = ({
         </h1>
 
         {/* 顯示問題 */}
-        {!question.isTextOnly && (
-          <div className="bg-blue-50 rounded-2xl p-6">
-            <div className="flex items-center justify-center gap-3">
-              <p className="text-lg text-gray-700">問題：</p>
+        <div className="bg-blue-50 rounded-2xl p-6">
+          <h3 className="text-lg font-bold text-gray-800 mb-3">題目：</h3>
+          <div className="space-y-2 mb-4">
+            <p className="text-xl font-bold text-gray-800">{question.questionText}</p>
+            <p className="text-lg text-gray-600">{question.questionTextCN}</p>
+          </div>
+          {!question.isTextOnly && (
+            <div className="flex justify-center">
               <button
                 onClick={() => speak(question.questionText)}
                 disabled={isSpeaking && currentText === question.questionText}
@@ -58,8 +62,8 @@ export const ResultScreen = ({
                 </span>
               </button>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* 所有選項的顯示 */}
         <div className="space-y-4">
