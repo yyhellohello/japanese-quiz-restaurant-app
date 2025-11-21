@@ -16,7 +16,17 @@ export interface Question {
   isTextOnly?: boolean;
 }
 
-export const questions: Question[] = [
+// 隨機排序函數
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+};
+
+const questionsData: Question[] = [
   {
     id: "q1",
     questionNumber: 1,
@@ -39,8 +49,8 @@ export const questions: Question[] = [
       },
       {
         id: "q1_c",
-        text: "なにそれ、おいしいですか。",
-        textCN: "那是什麼，好吃嗎？",
+        text: "ご飯を食べに来ました。",
+        textCN: "我來吃飯。",
         nextQuestionId: null,
         isCorrect: false
       }
@@ -49,8 +59,8 @@ export const questions: Question[] = [
   {
     id: "q2",
     questionNumber: 2,
-    questionText: "お名前を教えていただけますか。",
-    questionTextCN: "請問您的大名？",
+    questionText: "お名前をお伺いしてもよろしいですか。",
+    questionTextCN: "請問可以告訴我您的大名嗎？",
     options: [
       {
         id: "q2_a",
@@ -90,15 +100,15 @@ export const questions: Question[] = [
       },
       {
         id: "q3_b",
-        text: "オラオラオラオラ",
-        textCN: "歐拉歐拉歐拉歐拉",
+        text: "なんでダメなんですか？",
+        textCN: "為什麼不行？",
         nextQuestionId: null,
         isCorrect: false
       },
       {
         id: "q3_c",
-        text: "チョコミントよりもあなた。",
-        textCN: "比起巧克力薄荷更喜歡你。",
+        text: "こんにちは。",
+        textCN: "你好。",
         nextQuestionId: null,
         isCorrect: false
       }
@@ -136,14 +146,14 @@ export const questions: Question[] = [
   {
     id: "q5",
     questionNumber: 5,
-    questionText: "今からご案内できます。",
-    questionTextCN: "現在可以為您帶位。",
+    questionText: "かしこまりました。では、ご案内します。",
+    questionTextCN: "好的。那麼，請跟我來。",
     options: [
       {
         id: "q5_a",
         text: "お願いします。",
         textCN: "麻煩您了。",
-        nextQuestionId: "q7",
+        nextQuestionId: "q8",
         isCorrect: true
       },
       {
@@ -157,7 +167,7 @@ export const questions: Question[] = [
         id: "q5_c",
         text: "ありがとうございます。",
         textCN: "謝謝。",
-        nextQuestionId: "q7",
+        nextQuestionId: "q8",
         isCorrect: true
       }
     ]
@@ -165,7 +175,7 @@ export const questions: Question[] = [
   {
     id: "q6",
     questionNumber: 6,
-    questionText: "申し訳ございません。ただいま満席でお席はあいていません。こちらにお名前をかいていただいて、少しお待ちいただけますでしょうか。",
+    questionText: "申し訳ございません。ただいま満席でお席が空いておらず、こちらにお名前をかいてお待ちいただいてもよろしいですか？",
     questionTextCN: "非常抱歉。目前客滿沒有座位。可以請您在這裡寫下大名，稍等一下嗎？",
     options: [
       {
@@ -177,8 +187,8 @@ export const questions: Question[] = [
       },
       {
         id: "q6_b",
-        text: "まさかこれはデスノートですか。",
-        textCN: "難道這是死亡筆記本嗎？",
+        text: "私は早くご飯が食べたい。",
+        textCN: "我想快點吃飯。",
         nextQuestionId: null,
         isCorrect: false
       },
@@ -186,8 +196,8 @@ export const questions: Question[] = [
         id: "q6_c",
         text: "ありがとうございます。",
         textCN: "謝謝。",
-        nextQuestionId: "q7",
-        isCorrect: true
+        nextQuestionId: null,
+        isCorrect: false
       }
     ]
   },
@@ -213,8 +223,8 @@ export const questions: Question[] = [
       },
       {
         id: "q7_c",
-        text: "HA☆NA☆SE!",
-        textCN: "放☆開☆我！",
+        text: "ごめんなさい",
+        textCN: "對不起",
         nextQuestionId: null,
         isCorrect: false
       }
@@ -252,8 +262,8 @@ export const questions: Question[] = [
   {
     id: "q9",
     questionNumber: 9,
-    questionText: "当店はお通し代（だい）をいただいております。",
-    questionTextCN: "本店會收取小菜費。",
+    questionText: "当店はお通し代をいただいておりまして、はじめにおつまみをお出しします。",
+    questionTextCN: "本店會收取小菜費，一開始會先上小菜。",
     options: [
       {
         id: "q9_a",
@@ -264,8 +274,8 @@ export const questions: Question[] = [
       },
       {
         id: "q9_b",
-        text: "お通しはいらないです。",
-        textCN: "我不要小菜。",
+        text: "それは出来ません。",
+        textCN: "這不行。",
         nextQuestionId: null,
         isCorrect: false
       },
@@ -293,8 +303,8 @@ export const questions: Question[] = [
       },
       {
         id: "q10_b",
-        text: "ビタレー? イタリア?",
-        textCN: "維大力？義大利？",
+        text: "それは飲み放題ですか？",
+        textCN: "那是喝到飽嗎？",
         nextQuestionId: null,
         isCorrect: false
       },
@@ -322,8 +332,8 @@ export const questions: Question[] = [
       },
       {
         id: "q11_b",
-        text: "早くお酒を飲みたい。",
-        textCN: "我想快點喝酒。",
+        text: "僕はもう疲れたよ。",
+        textCN: "我已經累了。",
         nextQuestionId: null,
         isCorrect: false
       },
@@ -339,8 +349,8 @@ export const questions: Question[] = [
   {
     id: "q12",
     questionNumber: 12,
-    questionText: "注文をお選びください",
-    questionTextCN: "請選擇要點的餐點",
+    questionText: "請選擇你的餐點",
+    questionTextCN: "請選擇你的餐點",
     isTextOnly: true,
     options: [
       {
@@ -369,7 +379,7 @@ export const questions: Question[] = [
   {
     id: "q13",
     questionNumber: 13,
-    questionText: "申し訳ありません。上カルビは売り切れてしまいまして、ほかのものにしていただけますでしょうか。",
+    questionText: "申し訳ございません。じょうカルビはただいま売り切れておりまして、他のお品物に変更なさいますか？",
     questionTextCN: "非常抱歉。上等牛五花已經賣完了，可以換成其他的嗎？",
     options: [
       {
@@ -398,7 +408,7 @@ export const questions: Question[] = [
   {
     id: "q14",
     questionNumber: 14,
-    questionText: "お待たせしました。こちらは牛タンになります。ご注文は以上となります。ごゆっくりどうぞ。",
+    questionText: "お待たせしました。こちらはぎゅうタンになります。ご注文は以上となります。ごゆっくりどうぞ。",
     questionTextCN: "久等了。這是牛舌。您的餐點就這些了。請慢用。",
     options: [
       {
@@ -410,8 +420,8 @@ export const questions: Question[] = [
       },
       {
         id: "q14_b",
-        text: "うら～うら～",
-        textCN: "烏拉～烏拉～",
+        text: "うらうら",
+        textCN: "烏拉烏拉",
         nextQuestionId: null,
         isCorrect: false
       },
@@ -457,8 +467,8 @@ export const questions: Question[] = [
   {
     id: "q16",
     questionNumber: 16,
-    questionText: "レジでお願（ねが）いします。お会計（かいけい）はご一緒ですか？",
-    questionTextCN: "請到櫃檯結帳。請問要一起結帳嗎？",
+    questionText: "かしこまりました。レジの方へどうぞ。お会計はご一緒ですか？",
+    questionTextCN: "好的。請到櫃檯。請問要一起結帳嗎？",
     options: [
       {
         id: "q16_a",
@@ -498,15 +508,15 @@ export const questions: Question[] = [
       },
       {
         id: "q17_b",
-        text: "はい。",
-        textCN: "是的。",
-        nextQuestionId: "q18",
-        isCorrect: true
+        text: "お前はもう死んでいる。",
+        textCN: "你已經死了。",
+        nextQuestionId: null,
+        isCorrect: false
       },
       {
         id: "q17_c",
-        text: "全部おいしいです。",
-        textCN: "全部都很好吃。",
+        text: "何それ？",
+        textCN: "那是什麼？",
         nextQuestionId: null,
         isCorrect: false
       }
@@ -515,14 +525,14 @@ export const questions: Question[] = [
   {
     id: "q18",
     questionNumber: 18,
-    questionText: "ありがとうございます。合計（ごうけい）は一万円です。お支払いは現金のみになっております。",
+    questionText: "ありがとうございます。お会計は一万円になります。お支払いは現金のみになっております。",
     questionTextCN: "謝謝。總共是一萬日圓。付款只接受現金。",
     options: [
       {
         id: "q18_a",
         text: "これでお願いします。",
         textCN: "用這個付。",
-        nextQuestionId: "q22",
+        nextQuestionId: "q19",
         isCorrect: true
       },
       {
@@ -534,8 +544,8 @@ export const questions: Question[] = [
       },
       {
         id: "q18_c",
-        text: "ビールください。",
-        textCN: "請給我啤酒。",
+        text: "やれやれだぜ。",
+        textCN: "真是的。",
         nextQuestionId: null,
         isCorrect: false
       }
@@ -544,7 +554,7 @@ export const questions: Question[] = [
   {
     id: "q19",
     questionNumber: 19,
-    questionText: "ありがとうございます。合計（ごうけい）は一万円です。お支払いはカードですか。現金ですか。",
+    questionText: "ありがとうございます。お会計は一万円になります。お支払いはカードですか。現金ですか。",
     questionTextCN: "謝謝。總共是一萬日圓。請問用卡還是現金？",
     options: [
       {
@@ -563,8 +573,8 @@ export const questions: Question[] = [
       },
       {
         id: "q19_c",
-        text: "よろしくお願いします。",
-        textCN: "拜託了。",
+        text: "君の名は？",
+        textCN: "你的名字？",
         nextQuestionId: null,
         isCorrect: false
       }
@@ -573,7 +583,7 @@ export const questions: Question[] = [
   {
     id: "q20",
     questionNumber: 20,
-    questionText: "申し訳ございません。現金のみです。",
+    questionText: "申し訳ございません。現金のみになっております。",
     questionTextCN: "非常抱歉。只能用現金。",
     options: [
       {
@@ -585,10 +595,10 @@ export const questions: Question[] = [
       },
       {
         id: "q20_b",
-        text: "分かりました。",
-        textCN: "我知道了。",
-        nextQuestionId: "q22",
-        isCorrect: true
+        text: "だが断る。",
+        textCN: "但是我拒絕。",
+        nextQuestionId: null,
+        isCorrect: false
       },
       {
         id: "q20_c",
@@ -602,7 +612,7 @@ export const questions: Question[] = [
   {
     id: "q21",
     questionNumber: 21,
-    questionText: "ありがとうございました。またお越しくださいませ。",
+    questionText: "ありがとうございました。またのご来店をお待ちしております。",
     questionTextCN: "謝謝光臨。歡迎再次光臨。",
     options: [
       {
@@ -617,7 +627,7 @@ export const questions: Question[] = [
   {
     id: "q22",
     questionNumber: 22,
-    questionText: "ありがとうございました。一万円のお返しになります。またお越しくださいませ。",
+    questionText: "ありがとうございました。一万円のお返しになります。またのご来店をお待ちしております。",
     questionTextCN: "謝謝光臨。這是您的一萬日圓找零。歡迎再次光臨。",
     options: [
       {
@@ -630,6 +640,12 @@ export const questions: Question[] = [
     ]
   }
 ];
+
+// 為每個題目的選項進行隨機排序
+export const questions: Question[] = questionsData.map(question => ({
+  ...question,
+  options: shuffleArray(question.options)
+}));
 
 // 根據 ID 查找題目
 export const getQuestionById = (id: string): Question | undefined => {
